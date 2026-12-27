@@ -6,8 +6,11 @@ Mechanical Engineering B.Sc. student at the **University of Bologna** (currently
 Member of the **Battery Pack** division at **Unibo Motorsport** (Formula SAE). I build practical AI tools, CAD workflows, and Python scripts for mechanical design.
 
 <p align="left">
-  <a href="https://lorenzopirini.com"><img src="https://img.shields.io/badge/Website-lorenzopirini.com-9fe870?style=for-the-badge&amp;labelColor=163300&amp;logoColor=163300" alt="Website"></a>
-  <a href="mailto:lorip01505@gmail.com"><img src="https://img.shields.io/badge/Email-lorip01505%40gmail.com-e8ebe6?style=for-the-badge&amp;labelColor=163300" alt="Email"></a>
+  <a href="https://lorenzopirini.com"><img src="assets/btn-website.svg" height="36" alt="lorenzopirini.com"></a>
+  &nbsp;
+  <a href="https://www.linkedin.com/in/lorenzopirini"><img src="assets/btn-linkedin.svg" height="36" alt="LinkedIn"></a>
+  &nbsp;
+  <a href="mailto:lorip01505@gmail.com"><img src="assets/btn-email.svg" height="36" alt="Email"></a>
 </p>
 
 ---
