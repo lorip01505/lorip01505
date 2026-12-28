@@ -1,0 +1,77 @@
+name: Update repository list
+
+# Adds each new public repository that has a description to the README.
+# Entries already in the list are kept as written, so they can be edited by hand.
+
+on:
+  schedule:
+    - cron: "23 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Update README.md
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PYTHON'
+          import base64, datetime, json, os, re, urllib.request
+
+          owner = os.environ["GITHUB_REPOSITORY_OWNER"]
+          profile = os.environ["GITHUB_REPOSITORY"]
+
+
+          def github(path, data=None):
+              request = urllib.request.Request(
+                  "https://api.github.com" + path,
+                  data=json.dumps(data).encode() if data else None,
+                  method="PUT" if data else "GET",
+                  headers={"Authorization": "Bearer " + os.environ["GITHUB_TOKEN"]},
+              )
+              with urllib.request.urlopen(request) as response:
+                  return json.load(response)
+
+
+          public = {
+              repo["html_url"].lower(): repo
+              for repo in github(f"/users/{owner}/repos?per_page=100&sort=created")
+              if not repo["fork"] and repo["full_name"].lower() != profile.lower()
+          }
+          if not public:
+              raise SystemExit("GitHub returned no repositories: list left as it is.")
+
+          readme = github(f"/repos/{profile}/contents/README.md")
+          text = base64.b64decode(readme["content"]).decode()
+          block = re.compile(r"<!-- repos:start -->(.*?)<!-- repos:end[^>]*-->", re.S)
+
+
+          def address(entry):
+              found = re.search(r"\]\((https://github\.com/[^)\s]+)\)", entry)
+              return found.group(1).lower() if found else ""
+
+
+          listed = re.split(r"\n\s*\n", block.search(text).group(1).strip())
+          kept = [entry for entry in listed if address(entry) in public]
+          known = {address(entry) for entry in kept}
+          added = [
+              f"**[{repo['name']}]({repo['html_url']})**<br>\n{repo['description']}"
+              for url, repo in public.items()
+              if url not in known and repo["description"]
+          ]
+          # One commit a month: GitHub stops schedules after 60 days without activity.
+          month = datetime.date.today().strftime("%Y-%m")
+          entries = "\n\n".join(added + kept)
+          new_block = f"<!-- repos:start -->\n\n{entries}\n\n<!-- repos:end {month} -->"
+          updated = block.sub(lambda _: new_block, text)
+
+          if updated != text:
+              content = base64.b64encode(updated.encode()).decode()
+              message = "Update repository list"
+              data = {"message": message, "content": content, "sha": readme["sha"]}
+              github(f"/repos/{profile}/contents/README.md", data)
+          PYTHON
