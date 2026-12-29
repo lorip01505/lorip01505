@@ -19,6 +19,9 @@ Write to me about a project or just to talk: I reply within 24 hours.
 
 <!-- repos:start -->
 
+**[Voice-Lab](https://github.com/lorip01505/Voice-Lab)**<br>
+Laboratorio offline per studio, formazione e ricerca in logopedia: Biblioteca delle voci, analisi acustica ed esercizi. In italiano. Beta non validata per uso clinico.
+
 **[mechanical-handbook-ai](https://github.com/lorip01505/mechanical-handbook-ai)**<br>
 The mechanical engineering handbook an AI agent opens while it designs a part, instead of going from memory.
 
