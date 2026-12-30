@@ -1,4 +1,4 @@
-![Profile views](https://komarev.com/ghpvc/?username=lorip01505&label=Profile%20views&color=blueviolet)
+![Profile views](https://komarev.com/ghpvc/?username=lorip01505&label=Profile%20views&color=orange)
 <p><a href="https://lorenzopirini.com">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
