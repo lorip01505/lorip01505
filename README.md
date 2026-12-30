@@ -20,6 +20,12 @@ Write to me about a project or just to talk: I reply within 24 hours.
 
 <!-- repos:start -->
 
+**[ML-bearing-6205](https://github.com/lorip01505/ML-bearing-6205)**<br>
+How big is the defect inside a ball bearing? Estimated from vibration with machine learning trained only on simulations. SKF 6205 · UNSW test rig.
+
+**[macropad-rp2040](https://github.com/lorip01505/macropad-rp2040)**<br>
+Six-key USB-C macropad with a knob, a colour display and light under the base. RP2040 board ready for JLCPCB, SOLIDWORKS case, CircuitPython firmware.
+
 **[Voice-Lab](https://github.com/lorip01505/Voice-Lab)**<br>
 Laboratorio offline per studio, formazione e ricerca in logopedia: Biblioteca delle voci, analisi acustica ed esercizi. In italiano. Beta non validata per uso clinico.
 
