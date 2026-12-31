@@ -20,6 +20,12 @@ Write to me about a project or just to talk: I reply within 24 hours.
 
 <!-- repos:start -->
 
+**[AXIOM-6](https://github.com/lorip01505/AXIOM-6)**<br>
+Braccio robotico a sei assi con pinza parallela: cinematica, simulazioni MATLAB/Simulink, ROS 2 e schemi KiCad. Prototipo digitale, non collaudato su hardware.
+
+**[datum-1](https://github.com/lorip01505/datum-1)**<br>
+DATUM-1: auto RC 2WD e radiocomando, progettati in SOLIDWORKS e stampati in 3D
+
 **[ML-bearing-6205](https://github.com/lorip01505/ML-bearing-6205)**<br>
 How big is the defect inside a ball bearing? Estimated from vibration with machine learning trained only on simulations. SKF 6205 · UNSW test rig.
 
