@@ -41,7 +41,7 @@ The mechanical engineering handbook an AI agent opens while it designs a part, i
 **[Agent Tribunal](https://github.com/lorip01505/should-I)**<br>
 AI agents put a decision on trial: two lawyers argue, a jury votes and a judge gives the verdict.
 
-<!-- repos:end 2026-12 -->
+<!-- repos:end 2027-01 -->
 
 ## With the team
 
